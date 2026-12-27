@@ -1,0 +1,28 @@
+905. Sort Array By Parity
+Description:
+Given an integer array nums, rearrange it so that all even numbers appear first, followed by all odd numbers.
+
+Return the rearranged array. Any valid order is accepted.
+
+Test Case:
+Input:  nums = [3,1,2,4]
+Output: [2,4,3,1]
+Why?
+2 and 4 are even, so they appear first, followed by 3 and 1, which are odd.
+
+class Solution {
+    public int[] sortArrayByParity(int[] nums) {
+        int[] arr = new int[nums.length];
+        int left=0,right =nums.length-1;
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] % 2 == 0) {
+                arr[left] = nums[i];
+                left++;
+            } else {
+                arr[right] = nums[i];
+                right--;
+            }
+        }
+        return arr;
+    }
+}
