@@ -1,0 +1,33 @@
+1342. Number of Steps to Reduce a Number to Zero
+Description:
+Given an integer num, count how many steps are needed to make it zero.
+- If the number is even, divide it by 2.
+- If the number is odd, subtract 1.
+Return the total number of steps.
+
+Test Case:
+Input: num = 14
+Output: 6
+
+
+Why?
+
+14 → 7 → 6 → 3 → 2 → 1 → 0
+
+It takes 6 steps to reach zero.
+
+class Solution {
+    public int numberOfSteps(int num) {
+        int count=0;
+        while(num!=0){
+            if(num%2==0){
+                num=num/2;
+                count++;
+            }else{
+                num=num-1;
+                count++;
+            }
+        }
+        return count;
+    }
+}
