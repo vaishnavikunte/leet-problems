@@ -1,0 +1,29 @@
+258. Add Digits
+Description:
+Given an integer num, repeatedly add its individual digits until only a single-digit number remains. Return that number.
+
+Test Case:
+Input: num = 38
+Output: 2
+
+
+Why?
+- 38 → 3 + 8 = 11
+- 11 → 1 + 1 = 2
+Since 2 is a single-digit number, the answer is 2.
+
+class Solution {
+    public int addDigits(int num) {
+        int rem=0;
+        while(num>=10){
+            int sum=0;
+            while(num>0){
+                int digit = num % 10;
+                sum = sum + digit;
+                num = num / 10;
+            }
+            num=sum;
+        }
+        return num;
+    }
+}
