@@ -1,0 +1,29 @@
+1299. Replace Elements with Greatest Element on Right Side
+Description:
+Given an array arr, replace each element with the greatest element present to its right. Replace the last element with -1.
+
+Return the updated array.
+
+Test Case:
+Input:  arr = [17,18,5,4,6,1]
+Output: [18,6,6,6,1,-1]
+Why?
+- 17 → greatest on right is 18.
+- 18 → greatest on right is 6.
+- 5 → greatest on right is 6.
+- 4 → greatest on right is 6.
+- 6 → greatest on right is 1.
+- 1 → no elements on right, so -1.
+
+class Solution {
+    public int[] replaceElements(int[] arr) {
+        int max=-1;
+        for(int i=arr.length-1;i>=0;i--){
+            int curr = arr[i]; 
+            arr[i]=max;         
+            if(curr>max) max=curr;          
+        }
+        return arr;
+
+    }
+}
