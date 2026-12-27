@@ -1,0 +1,48 @@
+705. Design HashSet
+Solved
+Easy
+Topics
+premium lock icon
+Companies
+Design a HashSet without using any built-in hash table libraries.
+
+Implement MyHashSet class:
+
+void add(key) Inserts the value key into the HashSet.
+bool contains(key) Returns whether the value key exists in the HashSet or not.
+void remove(key) Removes the value key in the HashSet. If key does not exist in the HashSet, do nothing.
+ 
+
+Example 1:
+
+Input
+["MyHashSet", "add", "add", "contains", "contains", "add", "contains", "remove", "contains"]
+[[], [1], [2], [1], [3], [2], [2], [2], [2]]
+Output
+[null, null, null, true, false, null, true, null, false]
+
+
+class MyHashSet {
+
+    boolean[] arr;
+
+    public MyHashSet() {
+        // Create an array to store whether a number exists
+        arr = new boolean[1000001];
+    }
+
+    public void add(int key) {
+        // Mark the number as present
+        arr[key] = true;
+    }
+
+    public void remove(int key) {
+        // Mark the number as absent
+        arr[key] = false;
+    }
+
+    public boolean contains(int key) {
+        // Check if the number is present
+        return arr[key];
+    }
+}
