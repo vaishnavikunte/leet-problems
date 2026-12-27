@@ -1,0 +1,32 @@
+1832. Check if the Sentence Is Pangram
+Description:
+Given a string sentence, check whether it contains every letter of the English alphabet (a–z) at least once.
+
+Return true if all 26 letters are present; otherwise, return false.
+
+Test Case:
+Input: sentence = "thequickbrownfoxjumpsoverthelazydog"
+Output: true
+
+
+Why?
+The sentence contains all 26 English letters at least once, so the output is true.
+
+class Solution {
+    public boolean checkIfPangram(String sentence) {
+        boolean[] seen = new boolean[26];
+        for(int i=0;i<sentence.length();i++){
+            char ch=sentence.charAt(i);
+            int index=ch-'a';
+            seen[index]=true;
+        }
+        for(int i = 0; i < 26; i++) {
+            if(seen[i] == false) {
+                return false;
+            }
+        }
+        return true;
+
+
+    }
+}
