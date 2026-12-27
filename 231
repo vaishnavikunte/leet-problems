@@ -1,0 +1,22 @@
+231. Power of Two
+Description:
+Given an integer n, check whether it is a power of 2.
+
+Return true if it is; otherwise, return false.
+
+Test Case:
+Input: n = 16
+Output: true
+Why?
+16 = 2⁴, so it is a power of 2.
+
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+        if (n == 1)
+            return true;
+        if (n <= 0 || n % 2 != 0) {
+            return false;
+        }
+        return isPowerOfTwo(n / 2);
+    }
+}
