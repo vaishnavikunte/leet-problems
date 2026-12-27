@@ -1,0 +1,40 @@
+383. Ransom Note
+Description:
+Given two strings ransomNote and magazine, check whether ransomNote can be created using the letters from magazine.
+
+Each letter in magazine can only be used once. Return true if possible; otherwise, return false.
+
+Test Case:
+Input: ransomNote = "aa", magazine = "aab"
+Output: true
+
+
+Why?
+The magazine contains two 'a' characters, which are enough to create "aa".
+
+class Solution {
+    public boolean canConstruct(String ransomNote, String magazine) {
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        for (int j = 0; j < magazine.length(); j++) {
+
+            char ch = magazine.charAt(j);
+
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        for (int i = 0; i < ransomNote.length(); i++) {
+
+            char ch = ransomNote.charAt(i);
+            if(!map.containsKey(ch)) return false;
+            // If no characters are left, return false
+            if(map.get(ch) == 0) {
+                return false;
+            }
+            map.put(ch, map.get(ch) - 1);
+
+        }
+
+        return true;
+    }
+}
