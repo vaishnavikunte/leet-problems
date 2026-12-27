@@ -1,0 +1,53 @@
+350. Intersection of Two Arrays II
+Description:
+Given two arrays, find the common elements between them. Each element should appear in the result as many times as it appears in both arrays.
+
+Test Case 1:
+Input: nums1 = [1,2,2,1], nums2 = [2,2]
+Output: [2,2]
+
+
+Test Case 2:
+Input: nums1 = [4,9,5], nums2 = [9,4,9,8,4]
+Output: [4,9]
+
+
+import java.util.Arrays;
+
+class Solution {
+    public int[] intersect(int[] nums1, int[] nums2) {
+
+        // Array to store the common elements
+        int[] arr = new int[Math.max(nums1.length, nums2.length)];
+
+        // Keeps track of elements in nums2 that are already matched
+        boolean[] used = new boolean[nums2.length];
+
+        int k = 0;
+
+        // Traverse through the first array
+        for (int i = 0; i < nums1.length; i++) {
+
+            // Check each element of nums1 against nums2
+            for (int j = 0; j < nums2.length; j++) {
+
+                // Check if elements match and nums2 element is not already used
+                if (nums1[i] == nums2[j] && !used[j]) {
+
+                    // Store the matching element in the result array
+                    arr[k] = nums1[i];
+                    k++;
+
+                    // Mark this element as used so it isn't matched again
+                    used[j] = true;
+
+                    // Move to the next element of nums1
+                    break;
+                }
+            }
+        }
+
+        // Return only the elements that were actually matched
+        return Arrays.copyOf(arr, k);
+    }
+}
